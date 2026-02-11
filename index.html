@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Promise Day 💙</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 1.5s ease;
+  max-width: 700px;
+  padding: 20px;
+}
+
+.container.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.glow {
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff; }
+  to { text-shadow: 0 0 20px #ff99cc, 0 0 30px #ff66cc; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="message">
+  <h1 class="glow">Happy Promise Day 💙</h1>
+  <p>
+    I promise to stand with you — even if the whole world stands against you.<br><br>
+    In laughter. In silence. In the days when words feel heavy.<br><br>
+    Thank you for being my strength, my comfort, and one of my happiest memories.<br><br>
+    And you know… I don’t break my promises.
+  </p>
+</div>
+
+<audio id="bgMusic" autoplay>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+window.addEventListener("load", function() {
+  const message = document.getElementById("message");
+  const music = document.getElementById("bgMusic");
+
+  // Show text with animation
+  setTimeout(() => {
+    message.classList.add("show");
+  }, 500);
+
+  // Try to play music automatically
+  music.volume = 0;
+  music.play().then(() => {
+    let fade = setInterval(() => {
+      if (music.volume < 0.4) {
+        music.volume += 0.02;
+      } else {
+        clearInterval(fade);
+      }
+    }, 200);
+  }).catch(err => {
+    console.log("Autoplay blocked by browser");
+  });
+});
+</script>
+
+</body>
+</html>
