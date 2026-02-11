@@ -2,17 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy Promise Day 💙</title>
 
 <style>
 body {
   margin: 0;
   padding: 0;
-  background: linear-gradient(135deg, #1e3c72, #2a5298);
   height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
   font-family: 'Segoe UI', sans-serif;
   color: white;
   text-align: center;
@@ -20,11 +21,11 @@ body {
 }
 
 .container {
+  max-width: 700px;
+  padding: 30px;
   opacity: 0;
   transform: translateY(30px);
   transition: 1.5s ease;
-  max-width: 700px;
-  padding: 20px;
 }
 
 .container.show {
@@ -35,20 +36,17 @@ body {
 h1 {
   font-size: 32px;
   margin-bottom: 20px;
+  animation: glow 2s infinite alternate;
 }
 
 p {
   font-size: 18px;
-  line-height: 1.6;
-}
-
-.glow {
-  animation: glow 2s infinite alternate;
+  line-height: 1.7;
 }
 
 @keyframes glow {
   from { text-shadow: 0 0 10px #fff; }
-  to { text-shadow: 0 0 20px #ff99cc, 0 0 30px #ff66cc; }
+  to { text-shadow: 0 0 25px #ff99cc; }
 }
 </style>
 </head>
@@ -56,7 +54,7 @@ p {
 <body>
 
 <div class="container" id="message">
-  <h1 class="glow">Happy Promise Day 💙</h1>
+  <h1>Happy Promise Day Nilima💙</h1>
   <p>
     I promise to stand with you — even if the whole world stands against you.<br><br>
     In laughter. In silence. In the days when words feel heavy.<br><br>
@@ -65,33 +63,32 @@ p {
   </p>
 </div>
 
-<audio id="bgMusic" autoplay>
+<audio id="bgMusic" loop>
   <source src="music.mp3" type="audio/mpeg">
 </audio>
 
 <script>
-window.addEventListener("load", function() {
+window.addEventListener("DOMContentLoaded", function () {
+
   const message = document.getElementById("message");
   const music = document.getElementById("bgMusic");
 
-  // Show text with animation
+  // Show text smoothly
   setTimeout(() => {
     message.classList.add("show");
   }, 500);
 
-  // Try to play music automatically
-  music.volume = 0;
-  music.play().then(() => {
-    let fade = setInterval(() => {
-      if (music.volume < 0.4) {
-        music.volume += 0.02;
-      } else {
-        clearInterval(fade);
-      }
-    }, 200);
-  }).catch(err => {
-    console.log("Autoplay blocked by browser");
+  // Set initial volume
+  music.volume = 0.4;
+
+  // Try autoplay
+  music.play().catch(() => {
+    // If blocked, play on first interaction
+    document.body.addEventListener("click", () => {
+      music.play();
+    }, { once: true });
   });
+
 });
 </script>
 
